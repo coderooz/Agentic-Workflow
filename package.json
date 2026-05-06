@@ -1,6 +1,6 @@
 {
   "name": "agentic-workflow",
-  "version": "1.0.0",
+  "version": "1.5.0",
   "description": "Local-first AI agent orchestration system with multi-LLM role-based architecture",
   "type": "module",
   "main": "dist/index.js",
@@ -23,7 +23,11 @@
     "release": "standard-version",
     "release:major": "standard-version --release-as major",
     "release:minor": "standard-version --release-as minor",
-    "release:patch": "standard-version --release-as patch"
+    "release:patch": "standard-version --release-as patch",
+    "version": "standard-version --no-commit --no-tag --skip.changelog true",
+    "bump:major": "npm version major",
+    "bump:minor": "npm version minor",
+    "bump:patch": "npm version patch"
   },
   "keywords": [
     "ai",
@@ -32,9 +36,11 @@
     "ollama",
     "llm",
     "workflow",
-    "automation"
+    "automation",
+    "multi-agent",
+    "local-first"
   ],
-  "author": "",
+  "author": "Ranit Saha (Coderooz) <contact@coderooz.in>",
   "license": "MIT",
   "dependencies": {
     "cors": "^2.8.5",
@@ -58,6 +64,10 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/anomalyco/agentic-workflow.git"
-  }
+    "url": "https://github.com/coderooz/agentic-workflow.git"
+  },
+  "bugs": {
+    "url": "https://github.com/coderooz/agentic-workflow/issues"
+  },
+  "homepage": "https://www.coderooz.in"
 }

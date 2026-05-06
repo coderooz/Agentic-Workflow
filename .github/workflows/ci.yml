@@ -5,6 +5,7 @@ on:
     branches: [main, develop]
   pull_request:
     branches: [main, develop]
+  workflow_dispatch:
 
 jobs:
   build:
@@ -27,6 +28,14 @@ jobs:
 
       - name: ESLint
         run: npm run lint
+
+      - name: Format check
+        run: npm run format:check
+
+      - name: Build
+        run: npm run build
+        env:
+          CI: true
 
   test:
     runs-on: ubuntu-latest

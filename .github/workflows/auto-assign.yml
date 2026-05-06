@@ -5,21 +5,41 @@ on:
     types: [opened]
   pull_request:
     types: [opened]
+  workflow_dispatch:
 
 jobs:
   assign:
     runs-on: ubuntu-latest
+    permissions:
+      issues: write
+      pull-requests: write
 
     steps:
-      - name: 'Assign author to issue'
+      - name: 'Assign author to issue/PR'
+        if: ${{ github.event_name != 'workflow_dispatch' }}
         uses: actions/github-script@v7
         with:
           script: |
+            const actor = context.actor;
+
+            if (context.payload.issue) {
+              await github.rest.issues.addAssignees({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.payload.issue.number,
+                assignees: [actor]
+              });
+            }
+
             if (context.payload.pull_request) {
               await github.rest.issues.addAssignees({
                 owner: context.repo.owner,
                 repo: context.repo.repo,
                 issue_number: context.payload.pull_request.number,
-                assignees: [context.payload.pull_request.user.login]
-              })
+                assignees: [actor]
+              });
             }
+
+      - name: 'Manual trigger message'
+        if: ${{ github.event_name == 'workflow_dispatch' }}
+        run: echo "Auto Assign workflow triggered manually. This workflow is typically automatic on issues and PRs."

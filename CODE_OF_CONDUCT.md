@@ -36,7 +36,7 @@ This Code of Conduct applies within all community spaces, and also applies when 
 
 ## Enforcement
 
-Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the community leaders responsible for enforcement at [contact@example.com](mailto:contact@example.com).
+Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the community leaders responsible for enforcement at [contact@coderooz.in](mailto:contact@coderooz.in) or via the [contact form](https://www.coderooz.in/contact?message=Code+of+Conduct+violation+report&subject=Code+of+Conduct+Report).
 
 All complaints will be reviewed and investigated promptly and fairly.
 

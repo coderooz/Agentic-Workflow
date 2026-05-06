@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Website
+    url: https://www.coderooz.in
+    about: Visit coderooz.in for portfolio and services
+  - name: Documentation
+    url: https://github.com/coderooz/agentic-workflow/wiki
+    about: Check the wiki for common questions and answers
+  - name: Security Issue
+    url: https://www.coderooz.in/contact?message=Security+vulnerability+report&subject=Security+Vulnerability+Report
+    about: Please report security vulnerabilities via the contact form

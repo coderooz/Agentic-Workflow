@@ -1,0 +1,53 @@
+# Build output
+dist/
+
+# Dependencies
+node_modules/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Environment
+.env*
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# TypeScript
+*.tsbuildinfo
+
+# Test files
+test-*.ts
+test-*.js
+test-*.mjs
+test-output/
+test-sessions/
+
+# Development
+development/
+
+# Git
+.git/
+.gitignore
+
+# GitHub
+.github/
+
+# Config
+.eslintrc.json
+.prettierrc
+.editorconfig
+.npmrc
+tsconfig.json
+
+# Misc
+CODEBASE.md
+.mcp-runtime.json
+*.project-mcp.json
+VERSION

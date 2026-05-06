@@ -57,3 +57,20 @@ output/
 
 # Public
 public/
+
+# Test files
+test-*.ts
+test-*.js
+test-*.mjs
+test-output/
+test-sessions/
+test-sessions-v*/
+
+# Development internal docs
+development/
+
+# Auto-generated files (IDE, runtime, MCP)
+CODEBASE.md
+.mcp*
+*.mcp-runtime.json
+*.project-mcp.json
