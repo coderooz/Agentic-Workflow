@@ -1,0 +1,13 @@
+export { TaskDecomposer, type DecomposedTask, type Subtask, type SubtaskType } from './task-decomposer.js';
+export { AgentManager, type Agent, type AgentConfig, type AgentManagerConfig } from './agent-manager.js';
+export { ParallelExecutor, type ParallelExecutionConfig, type ParallelExecutionResult, type SubtaskResult } from './parallel-executor.js';
+export { CommunicationBus, communicationBus, type SharedContext, type AgentMessage } from './communication-bus.js';
+export { ResultAggregator, resultAggregator, type AggregatedResult, type ConflictResolution } from './result-aggregator.js';
+export { DependencyGraphEngine, type TaskNode, type DependencyEdge, type CriticalPath, type GraphAnalysis } from './dependency-graph-engine.js';
+export { AgentNegotiator, type NegotiationRequest, type NegotiationResponse, type NegotiationResult, type AgentCapability } from './agent-negotiator.js';
+export { CognitionBus, type CognitionSignal, type SharedReasoningState, type CognitionSubscription } from './cognition-bus.js';
+export { AdaptiveScheduler, type ExecutionUnit, type SchedulePlan, type SchedulingConfig } from './adaptive-scheduler.js';
+export { ConflictDetector, type Conflict, type FileModification, type PlanComparison } from './conflict-detector.js';
+export { CollaborativeRefinementLoop, type RefinementIteration, type RefinementResult, type RefinementConfig } from './collaborative-refinement.js';
+export { ExecutionGraphVisualizer, type ExecutionGraph, type GraphNode, type GraphEdge } from './execution-graph-visualizer.js';
+export { CognitionPerformanceMetrics, type DistributedCognitionMetrics } from './performance-metrics.js';

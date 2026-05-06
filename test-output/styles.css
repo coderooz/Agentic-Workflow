@@ -1,0 +1,10 @@
+body {
+  font-family: Arial, sans-serif;
+}
+header, main, footer {
+  max-width: 800px;
+  margin: 0 auto;
+}
+footer {
+  padding: 20px 0;
+}

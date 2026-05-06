@@ -1,0 +1,25 @@
+export { VectorStore } from './vector-store.js';
+export { EmbeddingService } from './embedding.js';
+export { MemoryRetriever } from './retriever.js';
+export { ContextBuilder } from './context-builder.js';
+export { MemoryScoringEngine } from './memory-scorer.js';
+export { ContextRanker } from './context-ranker.js';
+export { ContextCompressor } from './context-compressor.js';
+export { ContextWindowOptimizer } from './context-window-optimizer.js';
+export { ContextValidator } from './context-validator.js';
+export { AdaptiveMemoryInjector } from './adaptive-memory-injector.js';
+export { MemoryAnalytics } from './memory-analytics.js';
+export { MemoryIsolator } from './memory-isolator.js';
+
+export type { VectorEntry, VectorStoreOptions } from './vector-store.js';
+export type { EmbeddingOptions } from './embedding.js';
+export type { RetrieveOptions, RetrievedContext } from './retriever.js';
+export type { ContextBuildOptions, BuildContextResult } from './context-builder.js';
+export type { MemoryScore, MemoryEntry, ScoringWeights } from './memory-scorer.js';
+export type { RankedMemory, RankingOptions } from './context-ranker.js';
+export type { CompressionOptions, CompressionResult } from './context-compressor.js';
+export type { WindowConfig, WindowResult } from './context-window-optimizer.js';
+export type { ValidationOptions, ValidationResult } from './context-validator.js';
+export type { InjectionContext, InjectionOptions } from './adaptive-memory-injector.js';
+export type { RetrievalMetrics, PromptMetrics, ContextQualityMetrics, MemoryAnalyticsData } from './memory-analytics.js';
+export type { IsolationConfig, TaskMemoryScope } from './memory-isolator.js';

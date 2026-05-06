@@ -1,0 +1,145 @@
+pipeline:
+  name: "Agentic-Workflow-Pipeline"
+  version: "1.0.0"
+  
+ollama:
+  url: "http://localhost:11434"
+  timeout: 120000
+  embedding_model: "nomic-embed-text"
+
+models:
+  planner:
+    model: "llama3.1:8b"
+    temperature: 0.1
+    max_tokens: 4096
+  analyzer:
+    model: "qwen2.5-coder:7b"
+    temperature: 0.1
+    max_tokens: 4096
+  creator:
+    model: "deepseek-coder:6.7b"
+    temperature: 0.2
+    max_tokens: 8192
+  tester:
+    model: "qwen2.5-coder:3b"
+    temperature: 0.1
+    max_tokens: 4096
+  inspector:
+    model: "llama3.1:8b"
+    temperature: 0.05
+    max_tokens: 4096
+  documenter:
+    model: "qwen2.5-coder:7b"
+    temperature: 0.2
+    max_tokens: 4096
+
+stages:
+  - name: planning
+    role: planner
+    max_retries: 5
+    entry_conditions:
+      - task_input: true
+    exit_conditions:
+      - task_graph: valid
+    failure_rules:
+      - "no task graph generated"
+      - "invalid task structure"
+
+  - name: analysis
+    role: analyzer
+    max_retries: 5
+    entry_conditions:
+      - task_graph: available
+    exit_conditions:
+      - requirements: valid
+      - dependencies: resolved
+      - tech_stack: defined
+    failure_rules:
+      - "missing requirements"
+      - "unresolved dependencies"
+
+  - name: development
+    role: creator
+    max_retries: 5
+    entry_conditions:
+      - requirements: valid
+    exit_conditions:
+      - code_generated: true
+      - files_created: true
+    failure_rules:
+      - "code generation failed"
+      - "file creation failed"
+
+  - name: testing
+    role: tester
+    max_retries: 5
+    entry_conditions:
+      - code_generated: true
+    exit_conditions:
+      - tests_created: true
+      - tests_executable: true
+    failure_rules:
+      - "tests creation failed"
+      - "test execution failed"
+
+  - name: validation
+    role: inspector
+    max_retries: 3
+    entry_conditions:
+      - tests_passed: true
+    exit_conditions:
+      - approval: granted
+      - issues: resolved
+    failure_rules:
+      - "approval denied"
+      - "critical issues"
+
+  - name: documentation
+    role: documenter
+    max_retries: 3
+    entry_conditions:
+      - approval: granted
+    exit_conditions:
+      - docs_generated: true
+    failure_rules: []
+
+execution:
+  parallel: false
+  continue_on_failure: false
+  max_total_retries: 5
+
+memory:
+  enabled: true
+  vector_store:
+    type: "local"
+    dimension: 768
+    metric: "cosine"
+  context:
+    max_tokens: 8192
+    top_k: 5
+    min_score: 0.5
+
+tools:
+  filesystem:
+    enabled: true
+    max_file_size: 10485760
+  terminal:
+    enabled: true
+    timeout: 120000
+  browser:
+    enabled: false
+    headless: true
+  git:
+    enabled: false
+
+logging:
+  level: "info"
+  file: "logs/orchestrator.log"
+  max_size: 10485760
+  max_files: 5
+
+validation:
+  schema_validation: true
+  architecture_check: true
+  security_check: true
+  ssot_enforcement: true

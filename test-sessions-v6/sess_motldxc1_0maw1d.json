@@ -1,0 +1,68 @@
+{
+  "id": "sess_motldxc1_0maw1d",
+  "task": "Create a simple hello",
+  "createdAt": 1778043826945,
+  "updatedAt": 1778043920145,
+  "currentStage": "validation",
+  "completedStages": [
+    "planning",
+    "analysis",
+    "development",
+    "testing"
+  ],
+  "failedStages": [],
+  "metadata": {},
+  "planner": {
+    "tasks": [
+      {
+        "id": "1",
+        "name": "Create a simple hello",
+        "description": "Generate a simple 'Hello, World!' message.",
+        "dependencies": [],
+        "priority": "medium"
+      }
+    ],
+    "executionOrder": [
+      "1"
+    ]
+  },
+  "analyzer": {
+    "requirements": [
+      {
+        "id": "1",
+        "description": "Generate a simple 'Hello, World!' message.",
+        "type": "feature",
+        "priority": "medium"
+      }
+    ],
+    "dependencies": [],
+    "techStack": {
+      "language": "typescript"
+    }
+  },
+  "creator": {
+    "files": [
+      {
+        "path": "src/index.ts",
+        "operation": "create",
+        "content": "console.log('Hello, World!');"
+      }
+    ]
+  },
+  "tester": {
+    "suites": [
+      {
+        "name": "main",
+        "file": "tests/main.test.ts",
+        "cases": [
+          {
+            "id": "uuid",
+            "name": "test",
+            "description": "test",
+            "type": "unit"
+          }
+        ]
+      }
+    ]
+  }
+}
